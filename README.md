@@ -2,24 +2,6 @@
 
 An innovative, privacy-focused AI tool that generates comprehensive test cases using local LLM power.
 
-## 🏗️ Architecture
-
-```mermaid
-graph TD
-    User([User]) --> UI["index.html (Premium Dashboard)"]
-    UI --> Logic["app.js (Handshake Layer)"]
-    Logic --> Ollama["Ollama Local LLM (localhost:11434)"]
-    Ollama --> Logic
-    Logic --> UI
-    UI --> Export["Export Options (CSV/JSON/Text)"]
-    
-    subgraph Local_Runtime
-        UI
-        Logic
-        Ollama
-    </div>
-```
-
 ## 🛠️ Tech Stack
 - **AI Engine**: Ollama (`llama3.2:3b`)
 - **Frontend**: Vanilla SPA (HTML5/CSS3/JavaScript)
