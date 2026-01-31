@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestForge AI - Test Case Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="logo">TestForge AI</div>
+    <div class="status-badge" id="ollama-status">
+      <div class="loading-spinner" id="status-spinner" style="display: none;"></div>
+      <span id="status-text">Checking Ollama...</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Input Panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>INPUT REQUIREMENTS / CODE</span>
+        <select id="model-select"
+          style="background:transparent; color:inherit; border:1px solid var(--border-color); border-radius:4px; padding:2px 5px;">
+          <option value="llama3.2:3b">llama3.2:3b</option>
+          <option value="codellama">codellama</option>
+          <option value="mistral">mistral</option>
+        </select>
+      </div>
+      <div class="editor-container">
+        <textarea id="user-input" placeholder="Paste your code or describe the feature requirements here..."></textarea>
+      </div>
+      <div class="controls">
+        <button id="generate-btn">
+          <span id="btn-text">🚀 Generate Test Cases</span>
+          <div class="loading-spinner" id="btn-spinner" style="display: none;"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <span>GENERATED TEST CASES</span>
+        <div class="export-buttons">
+          <button id="copy-btn" class="secondary" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">📋 Copy
+            Text</button>
+          <button id="export-csv-btn" class="secondary" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">📊 Export
+            CSV</button>
+          <button id="export-json-btn" class="secondary" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">📄 Export
+            JSON</button>
+        </div>
+      </div>
+
+      <div id="results-container" class="results-area">
+        <div style="color: var(--text-secondary); text-align: center; margin-top: 5rem;">
+          Results will appear here...
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
